@@ -1,0 +1,61 @@
+﻿@model MVCCV.Models.Entity.TblHakkimda
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Profil Düzenleme Sayfası</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Index", "Hakkimda", FormMethod.Post))
+            {
+                @Html.HiddenFor(x => x.ID)
+
+                <div class="form-group">
+                    <label>Ad</label>
+                    @Html.TextBoxFor(x => x.Ad, new { @class = "form-control", placeholder = "Adınızı girin" })
+                </div>
+
+                <div class="form-group">
+                    <label>Ad</label>
+                    @Html.TextBoxFor(x => x.Soyad, new { @class = "form-control", placeholder = "Soyadınızı girin" })
+                </div>
+
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    @Html.TextAreaFor(x => x.Aciklama, new { @class = "form-control", rows = 5, placeholder = "Kendiniz hakkında birkaç cümle yazın" })
+                </div>
+
+                <div class="form-group">
+                    <label>Mail Adresi</label>
+                    @Html.TextBoxFor(x => x.Mail, new { @class = "form-control", placeholder = "ornek@mail.com", type = "email" })
+                </div>
+
+                <div class="form-group">
+                    <label>Telefon</label>
+                    @Html.TextBoxFor(x => x.Telefon, new { @class = "form-control", placeholder = "+90 5xx xxx xx xx" })
+                </div>
+
+                <div class="form-group">
+                    <label>Adres</label>
+                    @Html.TextBoxFor(x => x.Adres, new { @class = "form-control", placeholder = "İl/İlçe - Adres bilgisi giriniz" })
+                </div>
+
+                <div class="form-group">
+                    <label>Resim URL</label>
+                    @Html.TextBoxFor(x => x.Resim, new { @class = "form-control", placeholder = "Resim URL bilgisi giriniz" })
+                </div>
+
+                <button type="submit" class="btn btn-success mt-3">
+                    <i class="fas fa-save"></i> Kaydet
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+
+

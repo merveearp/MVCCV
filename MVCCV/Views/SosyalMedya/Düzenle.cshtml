@@ -1,0 +1,37 @@
+﻿@model MVCCV.Models.Entity.TblSosyalMedya
+
+@{
+    ViewBag.Title = "Düzenle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Medya Hesabını Düzenle</h2>
+
+<form class="form-group" method="post">
+    @Html.Label("Sosyal Medya")
+    @Html.TextBoxFor(x => x.Ad, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("Link")
+    @Html.TextBoxFor(x => x.Link, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("İkon") <i class="@Model.Icon"></i>
+    @Html.TextBoxFor(x => x.Icon, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("Durum")
+    <div>
+        <label>
+            <input type="radio" name="Durum" value="true" @(Model.Durum ? "checked" : "") />
+            Aktif
+        </label>
+        <label style="margin-left:15px;">
+            <input type="radio" name="Durum" value="false" @(!Model.Durum ? "checked" : "") />
+            Pasif
+        </label>
+    </div>
+
+    <br />
+    <button class="btn btn-info">Güncelle</button>
+</form>

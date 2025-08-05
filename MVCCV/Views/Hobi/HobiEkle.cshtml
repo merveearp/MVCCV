@@ -1,0 +1,26 @@
+﻿@model MVCCV.Models.Entity.TblHobilerim
+@{
+    ViewBag.Title = "HobiEkle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+<h2>Yeni Hobi Ekleme Sayfası</h2>
+
+<form class="form-group" method="post">
+
+
+    @Html.Label("Başlık")
+    @Html.TextBoxFor(x => x.Aciklama1, new { @class = "form-control" })
+
+    <br />
+    @Html.Label(" Açıklama")
+    @Html.TextAreaFor(x => x.Aciklama2, new { @class = "form-control" })
+    <br />
+
+    <br />
+    <button class="btn btn-info">Kaydet</button>
+</form>
+
+

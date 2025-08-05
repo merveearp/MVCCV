@@ -1,0 +1,12 @@
+﻿@using MVCCV.Models.Entity;
+@model List<TblHobilerim>
+
+<div class="resume-section-content">
+    <h2 class="mb-5">Hobilerim</h2>
+    @foreach (var x in Model)
+    {
+        <h3 class="mb-0">@x.Aciklama1</h3>
+        <p >@x.Aciklama2</p>
+
+    }
+</div>  

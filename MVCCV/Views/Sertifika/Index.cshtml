@@ -1,0 +1,52 @@
+﻿@using MVCCV.Models.Entity
+@model List<TblSertifikalarim>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<body class="hold-transition sidebar-mini">
+         <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <br />                  
+                    <h2>Sertifikalarım</h2>
+                </div>
+                <div class="col-md-12 d-flex justify-content-end mb-3">
+                    <a href="/Sertifika/SertifikaEkle/" class="btn btn-primary">Sertifika Ekle</a>
+                </div>
+                <div class="col-md-12">
+                    @foreach (var x in Model)
+                    {
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="tab-pane" id="timeline">
+                                    <div class="timeline timeline-inverse">
+                                        <div>
+                                            <i class="fas fa-file bg-success">@x.ID</i>
+                                            <div class="timeline-item">
+                                                <h3 class="timeline-header">@x.Baslik</h3>
+                                                <div class="timeline-body">
+                                                    @x.Aciklama
+                                                </div>
+                                                <div class="timeline-footer">
+                                                   <a href="/Sertifika/SertifikaDüzenle/@x.ID" class="btn btn-primary btn-sm">Düzenle</a>
+                                                   <a href="/Sertifika/SertifikaSil/@x.ID" class="btn btn-danger btn-sm">Sil</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>      
+</body>
+</html>

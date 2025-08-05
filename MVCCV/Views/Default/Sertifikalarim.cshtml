@@ -1,0 +1,19 @@
+﻿
+@using MVCCV.Models.Entity;
+@model List<TblSertifikalarim>
+
+<div class="resume-section-content">
+    <h2 class="mb-5">Sertifikalarım</h2>
+    <ul class="fa-ul mb-0">
+        @foreach (var x in Model)
+        {
+            <li>
+                <h5 style="margin-top:15px">@x.Baslik</h5>
+                <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                 @x.Aciklama
+                <br />
+            </li>
+        }
+
+    </ul>
+</div>

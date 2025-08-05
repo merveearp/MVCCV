@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "DeneyimEkle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h4>Yeni Deneyim Ekleme Sayfası</h4>
+<form class="form-group" method="post" action="/Deneyim/DeneyimEkle">
+
+
+    <br />
+    <br />
+
+    <input type="text" name="Baslik" class="form-control" placeholder="Başlığı Yazınız">
+    <br />
+    <input type="text" name="AltBaslik" class="form-control" placeholder="Alt Başlığı Yazınız">
+    <br />
+
+    <input type="text" name="Tarih" class="form-control" placeholder="Çalışma Tarih Bilgisini Yazınız">
+    <br />
+
+    <textarea name="Aciklama" class="form-control" rows="5" Açıklamanızı Yazınız"></textarea>
+    <br />
+
+
+    <button class="btn btn-info">Kaydet</button>
+</form>
+
